@@ -39,11 +39,13 @@
       "import": "./dist/components/settings/index.js",
       "require": "./dist/components/settings/index.js"
     },
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./textdomain-loader": "./textdomain-loader.js"
   },
   "files": [
     "dist",
-    "src"
+    "src",
+    "textdomain-loader.js"
   ],
   "scripts": {
     "build": "npm run build:wp && npm run build:types",

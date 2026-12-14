@@ -1232,22 +1232,26 @@ import { DataViews } from '@wedevs/plugin-ui';
 
 ### Translating Built-in Strings
 
-A few components render their own text: the media upload buttons ("Upload Image", "Change", "Remove"), the media frame ("Select") and the rich text editor toolbar (button titles, the URL prompts and the Paragraph / Heading / font options). plugin-ui is shared by several plugins, so this text has no text domain and is English by default.
+A few components render their own text: the media upload buttons ("Upload Image", "Change", "Remove"), the media frame ("Select") and the rich text editor toolbar (button titles, the URL prompts and the Paragraph / Heading / font options). They are wrapped in `__( '…', 'plugin-ui' )`.
 
-Pass your plugin's translations once, before the first render, with `setStrings()`. Any key you leave out stays English; `DEFAULT_STRINGS` lists every key.
+WordPress only extracts and loads the text domain of the plugin that ships the file, so `'plugin-ui'` on its own is never translated. Swap it for your plugin's text domain while you build, with the loader plugin-ui ships:
 
-```tsx
-import { __ } from '@wordpress/i18n';
-import { setStrings } from '@wedevs/plugin-ui';
-
-setStrings( {
-    change: __( 'Change', 'my-plugin' ),
-    uploadImage: __( 'Upload Image', 'my-plugin' ),
-    bold: __( 'Bold', 'my-plugin' ),
-} );
+```js
+// webpack.config.js
+module: {
+    rules: [
+        {
+            test: /node_modules[\\/]@wedevs[\\/]plugin-ui[\\/]dist[\\/]index\.js$/,
+            loader: '@wedevs/plugin-ui/textdomain-loader',
+            options: { textDomain: 'my-plugin' },
+        },
+    ],
+},
 ```
 
-Write each `__()` call with a literal string and your own text domain in your plugin's code, so `wp i18n make-pot` extracts it. When several bundles share one copy of plugin-ui (see [Sharing plugin-ui via Webpack Externals](#sharing-plugin-ui-via-webpack-externals)), call it in the bundle that owns that copy.
+Your bundle then holds literal `__( '…', 'my-plugin' )` calls, so `wp i18n make-pot` puts the strings in your `.pot` and `wp_set_script_translations()` loads them for the bundle's script handle. New plugin-ui strings follow automatically. The build fails if the loader finds a `'plugin-ui'` text domain it cannot swap.
+
+Without the loader the text stays in English.
 
 ## Pro Plugin / Add-on Architecture
 

@@ -16,9 +16,9 @@ import {
   MoreVertical,
   ChevronDown,
 } from "lucide-react";
+import { __ } from "@wordpress/i18n";
 
 import { cn } from "@/lib/utils";
-import { getStrings } from "@/lib/strings";
 
 // A native <select> picks up the host application's select styling — WordPress
 // admin, for one, paints its own arrow at the right edge — which lands on top of
@@ -70,12 +70,11 @@ function RichTextEditor({
   value,
   defaultValue = "",
   onChange,
-  placeholder,
+  placeholder = __("Start typing...", "plugin-ui"),
   className = "",
   variant = "full",
   contentAction,
 }: RichTextEditorProps) {
-  const strings = getStrings();
   const editorRef = React.useRef<HTMLDivElement>(null);
   const [fontSize, setFontSize] = React.useState("14 px");
   const [fontFamily, setFontFamily] = React.useState("Sans Serif");
@@ -161,7 +160,7 @@ function RichTextEditor({
             <button
               type="button"
               className="p-1.5 hover:bg-muted rounded"
-              title={strings.aiAssist}
+              title={__("AI Assist", "plugin-ui")}
             >
               <Sparkles className="size-4" />
             </button>
@@ -170,16 +169,20 @@ function RichTextEditor({
         )}
 
         <ToolbarSelect value={textStyle} onChange={handleTextStyleChange}>
-          <option value="Paragraph">{strings.paragraph}</option>
-          <option value="Heading 1">{strings.heading1}</option>
-          <option value="Heading 2">{strings.heading2}</option>
-          {variant === "full" && <option value="Heading 3">{strings.heading3}</option>}
+          <option value="Paragraph">{__("Paragraph", "plugin-ui")}</option>
+          <option value="Heading 1">{__("Heading 1", "plugin-ui")}</option>
+          <option value="Heading 2">{__("Heading 2", "plugin-ui")}</option>
+          {variant === "full" && (
+            <option value="Heading 3">{__("Heading 3", "plugin-ui")}</option>
+          )}
         </ToolbarSelect>
 
         <ToolbarSelect value={fontFamily} onChange={handleFontFamilyChange}>
-          <option value="Sans Serif">{strings.sansSerif}</option>
-          <option value="Serif">{strings.serif}</option>
-          {variant === "full" && <option value="Monospace">{strings.monospace}</option>}
+          <option value="Sans Serif">{__("Sans Serif", "plugin-ui")}</option>
+          <option value="Serif">{__("Serif", "plugin-ui")}</option>
+          {variant === "full" && (
+            <option value="Monospace">{__("Monospace", "plugin-ui")}</option>
+          )}
         </ToolbarSelect>
 
         {variant === "full" && (
@@ -196,7 +199,7 @@ function RichTextEditor({
         <button
           type="button"
           className="p-1.5 hover:bg-muted rounded"
-          title={strings.bold}
+          title={__("Bold", "plugin-ui")}
           onClick={() => executeCommand("bold")}
         >
           <Bold className="size-4" />
@@ -204,7 +207,7 @@ function RichTextEditor({
         <button
           type="button"
           className="p-1.5 hover:bg-muted rounded"
-          title={strings.italic}
+          title={__("Italic", "plugin-ui")}
           onClick={() => executeCommand("italic")}
         >
           <Italic className="size-4" />
@@ -212,7 +215,7 @@ function RichTextEditor({
         <button
           type="button"
           className="p-1.5 hover:bg-muted rounded"
-          title={strings.underline}
+          title={__("Underline", "plugin-ui")}
           onClick={() => executeCommand("underline")}
         >
           <Underline className="size-4" />
@@ -220,7 +223,7 @@ function RichTextEditor({
         <button
           type="button"
           className="p-1.5 hover:bg-muted rounded"
-          title={strings.strikethrough}
+          title={__("Strikethrough", "plugin-ui")}
           onClick={() => executeCommand("strikeThrough")}
         >
           <Strikethrough className="size-4" />
@@ -229,9 +232,9 @@ function RichTextEditor({
         <button
           type="button"
           className="p-1.5 hover:bg-muted rounded"
-          title={strings.link}
+          title={__("Link", "plugin-ui")}
           onClick={() => {
-            const url = prompt(strings.enterUrl);
+            const url = prompt(__("Enter URL:", "plugin-ui"));
             if (url) executeCommand("createLink", url);
           }}
         >
@@ -241,7 +244,7 @@ function RichTextEditor({
         <button
           type="button"
           className="p-1.5 hover:bg-muted rounded"
-          title={strings.quote}
+          title={__("Quote", "plugin-ui")}
           onClick={() => executeCommand("formatBlock", "blockquote")}
         >
           <Quote className="size-4" />
@@ -252,7 +255,7 @@ function RichTextEditor({
         <button
           type="button"
           className="p-1.5 hover:bg-muted rounded"
-          title={strings.bulletList}
+          title={__("Bullet List", "plugin-ui")}
           onClick={() => executeCommand("insertUnorderedList")}
         >
           <List className="size-4" />
@@ -260,7 +263,7 @@ function RichTextEditor({
         <button
           type="button"
           className="p-1.5 hover:bg-muted rounded"
-          title={strings.numberedList}
+          title={__("Numbered List", "plugin-ui")}
           onClick={() => executeCommand("insertOrderedList")}
         >
           <ListOrdered className="size-4" />
@@ -269,7 +272,7 @@ function RichTextEditor({
         <button
           type="button"
           className="p-1.5 hover:bg-muted rounded"
-          title={strings.alignLeft}
+          title={__("Align Left", "plugin-ui")}
           onClick={() => executeCommand("justifyLeft")}
         >
           <AlignLeft className="size-4" />
@@ -280,9 +283,9 @@ function RichTextEditor({
         <button
           type="button"
           className="p-1.5 hover:bg-muted rounded"
-          title={strings.link}
+          title={__("Link", "plugin-ui")}
           onClick={() => {
-            const url = prompt(strings.enterUrl);
+            const url = prompt(__("Enter URL:", "plugin-ui"));
             if (url) executeCommand("createLink", url);
           }}
         >
@@ -294,9 +297,9 @@ function RichTextEditor({
             <button
               type="button"
               className="p-1.5 hover:bg-muted rounded"
-              title={strings.image}
+              title={__("Image", "plugin-ui")}
               onClick={() => {
-                const url = prompt(strings.enterImageUrl);
+                const url = prompt(__("Enter image URL:", "plugin-ui"));
                 if (url) executeCommand("insertImage", url);
               }}
             >
@@ -308,7 +311,7 @@ function RichTextEditor({
             <button
               type="button"
               className="p-1.5 hover:bg-muted rounded"
-              title={strings.redo}
+              title={__("Redo", "plugin-ui")}
               onClick={() => executeCommand("redo")}
             >
               <Redo className="size-4" />
@@ -316,7 +319,7 @@ function RichTextEditor({
             <button
               type="button"
               className="p-1.5 hover:bg-muted rounded"
-              title={strings.undo}
+              title={__("Undo", "plugin-ui")}
               onClick={() => executeCommand("undo")}
             >
               <Undo className="size-4" />
@@ -325,7 +328,7 @@ function RichTextEditor({
             <button
               type="button"
               className="p-1.5 hover:bg-muted rounded ml-auto"
-              title={strings.more}
+              title={__("More", "plugin-ui")}
             >
               <MoreVertical className="size-4" />
             </button>
@@ -343,7 +346,7 @@ function RichTextEditor({
           contentEditable
           className="w-full h-full px-3 py-2 text-sm outline-none bg-transparent prose prose-sm max-w-none"
           suppressContentEditableWarning
-          data-placeholder={placeholder ?? strings.startTyping}
+          data-placeholder={placeholder}
           onInput={(e) => {
             if (e.currentTarget.textContent?.trim() === "") {
               e.currentTarget.innerHTML = "";
@@ -363,7 +366,7 @@ function RichTextEditor({
               "absolute bottom-2 right-2 inline-flex items-center gap-1.5 p-1.5 hover:bg-muted rounded",
               contentAction?.className,
             )}
-            title={contentAction?.title ?? strings.aiAssist}
+            title={contentAction?.title ?? __("AI Assist", "plugin-ui")}
             onClick={contentAction?.onClick}
           >
             {contentActionIcon}

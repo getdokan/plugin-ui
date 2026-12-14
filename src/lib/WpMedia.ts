@@ -1,4 +1,4 @@
-import { getStrings } from './strings';
+import { __ } from '@wordpress/i18n';
 
 export type TSize = {
     height: number;
@@ -53,11 +53,10 @@ export default function wpMedia(
     callback: ( media: IWpMediaData ) => void,
     media?: null
 ) {
-    const strings = getStrings();
     const mediaOptions = {
-        title: strings.select,
+        title: __( 'Select', 'plugin-ui' ),
         button: {
-            text: strings.select,
+            text: __( 'Select', 'plugin-ui' ),
         },
         multiple: false,
     };
