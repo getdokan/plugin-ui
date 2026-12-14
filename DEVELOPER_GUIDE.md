@@ -43,6 +43,7 @@ A ShadCN-style React component library built for WordPress plugins. Provides 50+
   - [File Upload (WP Media)](#file-upload-wp-media)
   - [Date/Calendar with WP Locale](#datecalendar-with-wp-locale)
   - [DataViews](#dataviews)
+  - [Translating Built-in Strings](#translating-built-in-strings)
 - [Pro Plugin / Add-on Architecture](#pro-plugin--add-on-architecture)
   - [Sharing plugin-ui via Webpack Externals](#sharing-plugin-ui-via-webpack-externals)
   - [Hook-based Extension Pattern](#hook-based-extension-pattern)
@@ -1228,6 +1229,25 @@ import { DataViews } from '@wedevs/plugin-ui';
 > **Note:** Wrap DataViews in a `<div className="pui-root">` to ensure proper styling scope.
 
 ---
+
+### Translating Built-in Strings
+
+A few components render their own text: the media upload buttons ("Upload Image", "Change", "Remove"), the media frame ("Select") and the rich text editor toolbar (button titles, the URL prompts and the Paragraph / Heading / font options). plugin-ui is shared by several plugins, so this text has no text domain and is English by default.
+
+Pass your plugin's translations once, before the first render, with `setStrings()`. Any key you leave out stays English; `DEFAULT_STRINGS` lists every key.
+
+```tsx
+import { __ } from '@wordpress/i18n';
+import { setStrings } from '@wedevs/plugin-ui';
+
+setStrings( {
+    change: __( 'Change', 'my-plugin' ),
+    uploadImage: __( 'Upload Image', 'my-plugin' ),
+    bold: __( 'Bold', 'my-plugin' ),
+} );
+```
+
+Write each `__()` call with a literal string and your own text domain in your plugin's code, so `wp i18n make-pot` extracts it. When several bundles share one copy of plugin-ui (see [Sharing plugin-ui via Webpack Externals](#sharing-plugin-ui-via-webpack-externals)), call it in the bundle that owns that copy.
 
 ## Pro Plugin / Add-on Architecture
 

@@ -3,6 +3,7 @@ import { Upload, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import wpMedia from '@/lib/WpMedia';
+import { getStrings } from '@/lib/strings';
 
 // ─── Single ───────────────────────────────────────────────────────────────────
 
@@ -17,10 +18,11 @@ export interface WpMediaUploadProps {
 export function WpMediaUpload( {
     value,
     onChange,
-    btnText = 'Upload Image',
+    btnText,
     className,
     disabled,
 }: WpMediaUploadProps ) {
+    const strings = getStrings();
     const handleUpload = () => {
         wpMedia( ( file ) => {
             const url = Array.isArray( file ) ? ( file[0]?.url ?? '' ) : ( file as { url: string } ).url;
@@ -40,7 +42,7 @@ export function WpMediaUpload( {
                     <button
                         type="button"
                         disabled={ disabled }
-                        title="Remove"
+                        title={ strings.remove }
                         onClick={ () => onChange( '' ) }
                         className="absolute -right-2 -top-2 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                     >
@@ -57,7 +59,7 @@ export function WpMediaUpload( {
                 className="gap-1.5"
             >
                 <Upload size={ 14 } />
-                { value ? 'Change' : btnText }
+                { value ? strings.change : ( btnText ?? strings.uploadImage ) }
             </Button>
         </div>
     );
@@ -76,15 +78,17 @@ export interface WpMediaUploadMultipleProps {
 export function WpMediaUploadMultiple( {
     value = [],
     onChange,
-    btnText = 'Add Images',
+    btnText,
     className,
     disabled,
 }: WpMediaUploadMultipleProps ) {
+    const strings = getStrings();
+
     const handleUpload = () => {
         // @ts-expect-error wp.media is not defined in the global scope
         const frame = wp.media( {
-            title: 'Select Images',
-            button: { text: 'Add' },
+            title: strings.selectImages,
+            button: { text: strings.add },
             multiple: true,
         } );
 
@@ -118,7 +122,7 @@ export function WpMediaUploadMultiple( {
                             <button
                                 type="button"
                                 disabled={ disabled }
-                                title="Remove"
+                                title={ strings.remove }
                                 onClick={ () => remove( i ) }
                                 className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                             >
@@ -137,7 +141,7 @@ export function WpMediaUploadMultiple( {
                 className="gap-1.5"
             >
                 <Upload size={ 14 } />
-                { btnText }
+                { btnText ?? strings.addImages }
             </Button>
         </div>
     );

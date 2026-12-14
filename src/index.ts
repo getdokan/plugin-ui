@@ -357,6 +357,16 @@ export {
     WpMediaUploadMultiple,
     type WpMediaUploadMultipleProps,
 } from './components/wordpress/WpMediaUpload';
+
+// ============================================
+// Strings (built-in text a host plugin can translate)
+// ============================================
+export {
+    DEFAULT_STRINGS,
+    getStrings,
+    setStrings,
+    type PluginUIStrings,
+} from './lib/strings';
 export {
     Logo,
     type LogoProps,

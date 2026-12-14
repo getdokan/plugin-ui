@@ -1,3 +1,5 @@
+import { getStrings } from './strings';
+
 export type TSize = {
     height: number;
     width: number;
@@ -51,10 +53,11 @@ export default function wpMedia(
     callback: ( media: IWpMediaData ) => void,
     media?: null
 ) {
+    const strings = getStrings();
     const mediaOptions = {
-        title: 'Select',
+        title: strings.select,
         button: {
-            text: 'Select',
+            text: strings.select,
         },
         multiple: false,
     };
