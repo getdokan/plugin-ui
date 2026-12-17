@@ -43,6 +43,7 @@ A ShadCN-style React component library built for WordPress plugins. Provides 50+
   - [File Upload (WP Media)](#file-upload-wp-media)
   - [Date/Calendar with WP Locale](#datecalendar-with-wp-locale)
   - [DataViews](#dataviews)
+  - [Translating Built-in Strings](#translating-built-in-strings)
 - [Pro Plugin / Add-on Architecture](#pro-plugin--add-on-architecture)
   - [Sharing plugin-ui via Webpack Externals](#sharing-plugin-ui-via-webpack-externals)
   - [Hook-based Extension Pattern](#hook-based-extension-pattern)
@@ -1228,6 +1229,29 @@ import { DataViews } from '@wedevs/plugin-ui';
 > **Note:** Wrap DataViews in a `<div className="pui-root">` to ensure proper styling scope.
 
 ---
+
+### Translating Built-in Strings
+
+A few components render their own text: the media upload buttons ("Upload Image", "Change", "Remove"), the media frame ("Select") and the rich text editor toolbar (button titles, the URL prompts and the Paragraph / Heading / font options). They are wrapped in `__( '…', 'plugin-ui' )`.
+
+WordPress only extracts and loads the text domain of the plugin that ships the file, so `'plugin-ui'` on its own is never translated. Swap it for your plugin's text domain while you build, with the loader plugin-ui ships:
+
+```js
+// webpack.config.js
+module: {
+    rules: [
+        {
+            test: /node_modules[\\/]@wedevs[\\/]plugin-ui[\\/]dist[\\/]index\.js$/,
+            loader: '@wedevs/plugin-ui/textdomain-loader',
+            options: { textDomain: 'my-plugin' },
+        },
+    ],
+},
+```
+
+Your bundle then holds literal `__( '…', 'my-plugin' )` calls, so `wp i18n make-pot` puts the strings in your `.pot` and `wp_set_script_translations()` loads them for the bundle's script handle. New plugin-ui strings follow automatically. The build fails if the loader finds a `'plugin-ui'` text domain it cannot swap.
+
+Without the loader the text stays in English.
 
 ## Pro Plugin / Add-on Architecture
 

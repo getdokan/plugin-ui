@@ -1,3 +1,5 @@
+import { __ } from '@wordpress/i18n';
+
 export type TSize = {
     height: number;
     width: number;
@@ -52,9 +54,9 @@ export default function wpMedia(
     media?: null
 ) {
     const mediaOptions = {
-        title: 'Select',
+        title: __( 'Select', 'plugin-ui' ),
         button: {
-            text: 'Select',
+            text: __( 'Select', 'plugin-ui' ),
         },
         multiple: false,
     };
