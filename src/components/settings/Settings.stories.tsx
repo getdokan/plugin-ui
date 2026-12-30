@@ -2394,7 +2394,7 @@ const dokanSettingsSchema: SettingsElement[] = [
                                     }
                                 ],
                                 "validations": [],
-                                "value": "AIzaSyD9N67E6zpGuZqT-o_EI8da5qLbWonLOWw",
+                                "value": "",
                                 "default": "",
                                 "placeholder": "Enter your Google Maps API key",
                                 "readonly": false,
